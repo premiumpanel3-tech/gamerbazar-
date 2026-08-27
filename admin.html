@@ -1,0 +1,1101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>FF Store | Admin Panel</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, sans-serif;
+}
+
+body{
+    background:#080b12;
+    color:#fff;
+}
+
+/* ================= LOGIN ================= */
+
+.login-page{
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:20px;
+    background:
+    radial-gradient(circle at top,#12345a,#080b12 60%);
+}
+
+.login-box{
+    width:100%;
+    max-width:380px;
+    background:#101521;
+    border:1px solid #293447;
+    border-radius:16px;
+    padding:28px;
+    box-shadow:0 15px 40px rgba(0,0,0,.4);
+}
+
+.logo{
+    text-align:center;
+    font-size:26px;
+    font-weight:bold;
+    color:#00e5ff;
+    margin-bottom:8px;
+}
+
+.login-subtitle{
+    text-align:center;
+    color:#888;
+    margin-bottom:25px;
+    font-size:13px;
+}
+
+.input-group{
+    margin-bottom:16px;
+}
+
+.input-group label{
+    display:block;
+    font-size:13px;
+    color:#aaa;
+    margin-bottom:7px;
+}
+
+.input-group input{
+    width:100%;
+    padding:13px;
+    background:#080b12;
+    border:1px solid #30394b;
+    border-radius:8px;
+    color:#fff;
+    outline:none;
+}
+
+.input-group input:focus{
+    border-color:#00e5ff;
+}
+
+.login-btn{
+    width:100%;
+    padding:13px;
+    border:0;
+    border-radius:8px;
+    background:#00e5ff;
+    color:#001018;
+    font-weight:bold;
+    cursor:pointer;
+}
+
+.login-btn:hover{
+    background:#00c8ff;
+}
+
+.login-error{
+    color:#ff5252;
+    font-size:13px;
+    text-align:center;
+    margin-top:12px;
+    display:none;
+}
+
+
+/* ================= ADMIN ================= */
+
+.admin-page{
+    display:none;
+    min-height:100vh;
+}
+
+header{
+    position:sticky;
+    top:0;
+    z-index:100;
+    background:#0d111b;
+    border-bottom:1px solid #242b3a;
+    padding:15px 5%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.header-logo{
+    font-size:21px;
+    font-weight:bold;
+    color:#00e5ff;
+}
+
+.header-right{
+    display:flex;
+    align-items:center;
+    gap:12px;
+}
+
+.admin-name{
+    color:#aaa;
+    font-size:13px;
+}
+
+.logout-btn{
+    border:1px solid #ff5252;
+    background:transparent;
+    color:#ff5252;
+    padding:8px 13px;
+    border-radius:7px;
+    cursor:pointer;
+}
+
+.logout-btn:hover{
+    background:#ff5252;
+    color:#fff;
+}
+
+
+/* ================= DASHBOARD ================= */
+
+.dashboard{
+    padding:30px 5%;
+}
+
+.dashboard-title{
+    margin-bottom:20px;
+}
+
+.dashboard-title h1{
+    font-size:28px;
+}
+
+.dashboard-title p{
+    color:#888;
+    margin-top:6px;
+}
+
+
+/* ================= STATS ================= */
+
+.stats{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:15px;
+    margin-bottom:25px;
+}
+
+.stat-card{
+    background:#101521;
+    border:1px solid #242e40;
+    border-radius:12px;
+    padding:18px;
+}
+
+.stat-card h3{
+    color:#888;
+    font-size:13px;
+    margin-bottom:8px;
+}
+
+.stat-number{
+    font-size:26px;
+    font-weight:bold;
+    color:#00e5ff;
+}
+
+
+/* ================= TABLE ================= */
+
+.table-container{
+    background:#101521;
+    border:1px solid #242e40;
+    border-radius:12px;
+    overflow:auto;
+}
+
+.table-header{
+    padding:18px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    border-bottom:1px solid #242e40;
+}
+
+.table-header h2{
+    font-size:18px;
+}
+
+.refresh-btn{
+    background:#00c8ff;
+    color:#001018;
+    border:0;
+    padding:9px 14px;
+    border-radius:7px;
+    cursor:pointer;
+    font-weight:bold;
+}
+
+table{
+    width:100%;
+    min-width:950px;
+    border-collapse:collapse;
+}
+
+th,
+td{
+    padding:13px 12px;
+    text-align:left;
+    border-bottom:1px solid #202938;
+    font-size:13px;
+}
+
+th{
+    color:#00e5ff;
+    background:#0c111a;
+}
+
+td{
+    color:#ddd;
+}
+
+tr:hover td{
+    background:#131a27;
+}
+
+
+/* ================= STATUS ================= */
+
+.status{
+    display:inline-block;
+    padding:5px 9px;
+    border-radius:20px;
+    font-size:11px;
+    font-weight:bold;
+}
+
+.status-pending{
+    background:#332c12;
+    color:#ffd740;
+}
+
+.status-complete{
+    background:#12351f;
+    color:#4caf50;
+}
+
+.status-reject{
+    background:#3a1515;
+    color:#ff5252;
+}
+
+
+/* ================= ACTION BUTTONS ================= */
+
+.action-btn{
+    border:0;
+    padding:7px 10px;
+    border-radius:6px;
+    cursor:pointer;
+    font-size:11px;
+    font-weight:bold;
+    margin-right:5px;
+}
+
+.complete-btn{
+    background:#4caf50;
+    color:#fff;
+}
+
+.reject-btn{
+    background:#ff5252;
+    color:#fff;
+}
+
+.action-btn:disabled{
+    opacity:.45;
+    cursor:not-allowed;
+}
+
+
+/* ================= EMPTY ================= */
+
+.empty{
+    text-align:center;
+    padding:40px;
+    color:#777;
+}
+
+.loading{
+    text-align:center;
+    padding:40px;
+    color:#00e5ff;
+}
+
+
+/* ================= MOBILE ================= */
+
+@media(max-width:700px){
+
+    header{
+        padding:13px 16px;
+    }
+
+    .header-logo{
+        font-size:17px;
+    }
+
+    .admin-name{
+        display:none;
+    }
+
+    .dashboard{
+        padding:22px 12px;
+    }
+
+    .dashboard-title h1{
+        font-size:23px;
+    }
+
+    .stats{
+        grid-template-columns:1fr;
+    }
+
+    .table-header{
+        padding:14px;
+    }
+
+    .table-container{
+        border-radius:10px;
+    }
+}
+</style>
+</head>
+
+
+<body>
+
+
+<!-- =================================================
+     LOGIN PAGE
+================================================= -->
+
+<div class="login-page" id="loginPage">
+
+    <div class="login-box">
+
+        <div class="logo">
+            FF STORE
+        </div>
+
+        <div class="login-subtitle">
+            Admin Panel Login
+        </div>
+
+
+        <div class="input-group">
+
+            <label>Username</label>
+
+            <input
+                type="text"
+                id="username"
+                placeholder="Enter username">
+
+        </div>
+
+
+        <div class="input-group">
+
+            <label>Password</label>
+
+            <input
+                type="password"
+                id="password"
+                placeholder="Enter password">
+
+        </div>
+
+
+        <button
+            class="login-btn"
+            onclick="login()">
+
+            Login
+
+        </button>
+
+
+        <div
+            class="login-error"
+            id="loginError">
+
+            Invalid username or password.
+
+        </div>
+
+    </div>
+
+</div>
+
+
+
+<!-- =================================================
+     ADMIN PAGE
+================================================= -->
+
+<div class="admin-page" id="adminPage">
+
+
+<header>
+
+    <div class="header-logo">
+        FF STORE | ADMIN
+    </div>
+
+    <div class="header-right">
+
+        <span class="admin-name">
+            Logged in as Admin
+        </span>
+
+        <button
+            class="logout-btn"
+            onclick="logout()">
+
+            Logout
+
+        </button>
+
+    </div>
+
+</header>
+
+
+
+<main class="dashboard">
+
+
+    <div class="dashboard-title">
+
+        <h1>
+            Dashboard
+        </h1>
+
+        <p>
+            Manage customer orders
+        </p>
+
+    </div>
+
+
+
+    <!-- ================= STATS ================= -->
+
+    <div class="stats">
+
+        <div class="stat-card">
+
+            <h3>
+                Total Orders
+            </h3>
+
+            <div
+                class="stat-number"
+                id="totalOrders">
+
+                0
+
+            </div>
+
+        </div>
+
+
+        <div class="stat-card">
+
+            <h3>
+                Pending Orders
+            </h3>
+
+            <div
+                class="stat-number"
+                id="pendingOrders">
+
+                0
+
+            </div>
+
+        </div>
+
+
+        <div class="stat-card">
+
+            <h3>
+                Completed Orders
+            </h3>
+
+            <div
+                class="stat-number"
+                id="completedOrders">
+
+                0
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- ================= ORDER TABLE ================= -->
+
+    <div class="table-container">
+
+
+        <div class="table-header">
+
+            <h2>
+                Customer Orders
+            </h2>
+
+            <button
+                class="refresh-btn"
+                onclick="loadOrders()">
+
+                ↻ Refresh
+
+            </button>
+
+        </div>
+
+
+        <div id="tableContent">
+
+            <div class="loading">
+                Loading orders...
+            </div>
+
+        </div>
+
+
+    </div>
+
+
+</main>
+
+</div>
+
+
+
+<!-- =================================================
+     FIREBASE
+================================================= -->
+
+<script type="module">
+
+
+/* =================================================
+   FIREBASE CONFIG
+
+   নিজের Firebase Config এখানে বসাবে
+================================================= */
+
+const firebaseConfig = {
+    apiKey: "AIzaSyBQiJbQYFMdPbfYgYvzmHzmcyR6DkfuKDY",
+    authDomain: "ff-store-d8013.firebaseapp.com",
+    projectId: "ff-store-d8013",
+    storageBucket: "ff-store-d8013.firebasestorage.app",
+    messagingSenderId: "235489976153",
+    appId: "1:235489976153:web:27285d5ec8d861a552f648"
+  };
+
+
+/* =================================================
+   FIREBASE IMPORTS
+================================================= */
+
+import {
+    initializeApp
+}
+from
+"https://www.gstatic.com/firebasejs/12.1.0/firebase-app.js";
+
+
+import {
+    getFirestore,
+    collection,
+    getDocs,
+    doc,
+    updateDoc,
+    query,
+    orderBy
+}
+from
+"https://www.gstatic.com/firebasejs/12.1.0/firebase-firestore.js";
+
+
+/* =================================================
+   INITIALIZE FIREBASE
+================================================= */
+
+const app =
+    initializeApp(firebaseConfig);
+
+const db =
+    getFirestore(app);
+
+
+/* =================================================
+   ADMIN LOGIN
+================================================= */
+
+const ADMIN_USERNAME = "admin";
+
+const ADMIN_PASSWORD = "admin123";
+
+
+window.login = function(){
+
+    const username =
+        document.getElementById("username").value.trim();
+
+    const password =
+        document.getElementById("password").value;
+
+
+    if(
+        username === ADMIN_USERNAME &&
+        password === ADMIN_PASSWORD
+    ){
+
+        document.getElementById("loginPage")
+            .style.display = "none";
+
+        document.getElementById("adminPage")
+            .style.display = "block";
+
+        document.getElementById("loginError")
+            .style.display = "none";
+
+
+        loadOrders();
+
+    }else{
+
+        document.getElementById("loginError")
+            .style.display = "block";
+
+    }
+
+};
+
+
+/* =================================================
+   LOGOUT
+================================================= */
+
+window.logout = function(){
+
+    document.getElementById("adminPage")
+        .style.display = "none";
+
+    document.getElementById("loginPage")
+        .style.display = "flex";
+
+    document.getElementById("username").value = "";
+
+    document.getElementById("password").value = "";
+
+};
+
+
+/* =================================================
+   LOAD ORDERS FROM FIRESTORE
+================================================= */
+
+window.loadOrders = async function(){
+
+    const tableContent =
+        document.getElementById("tableContent");
+
+
+    tableContent.innerHTML = `
+        <div class="loading">
+            Loading orders...
+        </div>
+    `;
+
+
+    try{
+
+        const ordersQuery = query(
+            collection(db, "orders"),
+            orderBy("createdAt", "desc")
+        );
+
+
+        const snapshot =
+            await getDocs(ordersQuery);
+
+
+        let orders = [];
+
+
+        snapshot.forEach((documentSnapshot) => {
+
+            orders.push({
+
+                id: documentSnapshot.id,
+
+                ...documentSnapshot.data()
+
+            });
+
+        });
+
+
+        updateStats(orders);
+
+
+        if(orders.length === 0){
+
+            tableContent.innerHTML = `
+                <div class="empty">
+                    No orders found.
+                </div>
+            `;
+
+            return;
+
+        }
+
+
+        let html = `
+
+        <table>
+
+            <thead>
+
+                <tr>
+
+                    <th>Order ID</th>
+
+                    <th>Product</th>
+
+                    <th>Player ID</th>
+
+                    <th>Player Name</th>
+
+                    <th>Game UID</th>
+
+                    <th>TxID</th>
+
+                    <th>Price</th>
+
+                    <th>Status</th>
+
+                    <th>Action</th>
+
+                </tr>
+
+            </thead>
+
+            <tbody>
+        `;
+
+
+        orders.forEach(order => {
+
+
+            const status =
+                order.status || "Pending";
+
+
+            let statusClass =
+                "status-pending";
+
+
+            if(status === "Complete"){
+
+                statusClass =
+                    "status-complete";
+
+            }
+
+
+            if(status === "Rejected"){
+
+                statusClass =
+                    "status-reject";
+
+            }
+
+
+            const disableButtons =
+                status !== "Pending"
+                ? "disabled"
+                : "";
+
+
+            html += `
+
+            <tr>
+
+                <td>
+                    ${escapeHTML(order.orderId || "-")}
+                </td>
+
+                <td>
+                    ${escapeHTML(order.product || "-")}
+                </td>
+
+                <td>
+                    ${escapeHTML(order.playerId || "-")}
+                </td>
+
+                <td>
+                    ${escapeHTML(order.playerName || "-")}
+                </td>
+
+                <td>
+                    ${escapeHTML(order.gameUid || "-")}
+                </td>
+
+                <td>
+                    ${escapeHTML(order.transactionId || "-")}
+                </td>
+
+                <td>
+                    ₹${escapeHTML(String(order.price || 0))}
+                </td>
+
+                <td>
+
+                    <span class="status ${statusClass}">
+                        ${escapeHTML(status)}
+                    </span>
+
+                </td>
+
+                <td>
+
+                    <button
+                        class="action-btn complete-btn"
+                        ${disableButtons}
+                        onclick="updateOrderStatus(
+                            '${order.id}',
+                            'Complete'
+                        )">
+
+                        Complete
+
+                    </button>
+
+
+                    <button
+                        class="action-btn reject-btn"
+                        ${disableButtons}
+                        onclick="updateOrderStatus(
+                            '${order.id}',
+                            'Rejected'
+                        )">
+
+                        Reject
+
+                    </button>
+
+                </td>
+
+            </tr>
+
+            `;
+
+        });
+
+
+        html += `
+
+            </tbody>
+
+        </table>
+
+        `;
+
+
+        tableContent.innerHTML = html;
+
+
+    }catch(error){
+
+        console.error(error);
+
+
+        tableContent.innerHTML = `
+
+            <div class="empty">
+
+                Failed to load orders.<br><br>
+
+                Check your Firebase configuration
+                and Firestore rules.
+
+            </div>
+
+        `;
+
+    }
+
+};
+
+
+/* =================================================
+   UPDATE ORDER STATUS
+================================================= */
+
+window.updateOrderStatus =
+async function(documentId, newStatus){
+
+
+    const confirmation =
+        confirm(
+            "Are you sure you want to mark this order as "
+            + newStatus
+            + "?"
+        );
+
+
+    if(!confirmation){
+
+        return;
+
+    }
+
+
+    try{
+
+
+        const orderRef =
+            doc(
+                db,
+                "orders",
+                documentId
+            );
+
+
+        await updateDoc(
+            orderRef,
+            {
+
+                status: newStatus
+
+            }
+        );
+
+
+        alert(
+            "Order status updated successfully!"
+        );
+
+
+        loadOrders();
+
+
+    }catch(error){
+
+        console.error(error);
+
+
+        alert(
+            "Failed to update order."
+        );
+
+    }
+
+};
+
+
+/* =================================================
+   UPDATE DASHBOARD STATS
+================================================= */
+
+function updateStats(orders){
+
+    const total =
+        orders.length;
+
+
+    const pending =
+        orders.filter(
+            order =>
+            (order.status || "Pending")
+            === "Pending"
+        ).length;
+
+
+    const completed =
+        orders.filter(
+            order =>
+            order.status === "Complete"
+        ).length;
+
+
+    document.getElementById("totalOrders")
+        .textContent = total;
+
+
+    document.getElementById("pendingOrders")
+        .textContent = pending;
+
+
+    document.getElementById("completedOrders")
+        .textContent = completed;
+
+}
+
+
+/* =================================================
+   HTML ESCAPE
+================================================= */
+
+function escapeHTML(value){
+
+    return String(value)
+
+        .replace(/&/g, "&amp;")
+
+        .replace(/</g, "&lt;")
+
+        .replace(/>/g, "&gt;")
+
+        .replace(/"/g, "&quot;")
+
+        .replace(/'/g, "&#039;");
+
+}
+
+
+/* =================================================
+   ENTER KEY LOGIN
+================================================= */
+
+document
+.getElementById("password")
+.addEventListener(
+    "keydown",
+    function(event){
+
+        if(event.key === "Enter"){
+
+            login();
+
+        }
+
+    }
+);
+
+
+</script>
+
+</body>
+</html>
